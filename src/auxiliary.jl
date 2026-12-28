@@ -68,8 +68,9 @@ If `part` is true, update the network's partition field.
 # function to delete an Edge in net.edge and
 # update numedges from a QuartetNetwork
 function deleteEdge!(net::QuartetNetwork, e::Edge)
-    index = findfirst(x -> x.number == e.number, net.edge)
-    # isEqual (from above) checks for more than edge number
+    # compare edges by identity, not by number: 2 edges in a quartet network can have the same
+    # number, when deleteLeaf! renumbers an edge from a bad diamond I (hybrid number + "1" or "2")
+    index = findfirst(x -> x === e, net.edge)
     index !== nothing || error("edge not in quartet network");
     deleteat!(net.edge,index);
     net.numedges -= 1;
